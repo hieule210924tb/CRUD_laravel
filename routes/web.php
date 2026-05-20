@@ -3,6 +3,7 @@
 use App\Constants\RoleConstant;
 use App\Http\Controllers\ClassroomController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LessonController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\UserController;
@@ -24,6 +25,16 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::post('users/{user}/approve', [UserController::class, 'approve'])->name('users.approve');
         Route::resource('users', UserController::class);
     });
+
+    Route::middleware('role:' . RoleConstant::TEACHER)->group(function () {
+        Route::get('lesson', [LessonController::class, 'getAll'])->name('lesson.getAll');
+         Route::get('lesson/create', [LessonController::class, 'create'])->name('lesson.create');
+         Route::post('lesson', [LessonController::class, 'store'])->name('lesson.store');
+        Route::get('lesson/{lesson}/show', [LessonController::class, 'show'])->name('lesson.show');
+        Route::get('lesson/{lesson}/edit', [LessonController::class, 'edit'])->name('lesson.edit');
+        Route::delete('lesson/{lesson}', [LessonController::class, 'destroy'])->name('lesson.destroy');
+        Route::put('lesson/{lesson}', [LessonController::class, 'update'])->name('lesson.update');
+    }); 
 
     Route::resource('classrooms', ClassroomController::class);
     Route::resource('students', StudentController::class);

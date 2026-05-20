@@ -335,6 +335,12 @@ return [
             'icon' => 'fas fa-fw fa-user-graduate',
             'can' => 'view-school',
         ],
+        [
+            'text' => 'Khóa học',
+            'route' => 'lesson.getAll',
+            'icon' => 'fas fa-fw fa-book',
+            'can' => 'view-lessons',
+        ],
 
         ['header' => 'Tài khoản'],
         [
